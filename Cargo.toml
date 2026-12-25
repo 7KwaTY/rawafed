@@ -1,0 +1,52 @@
+[package]
+name = "rawafed"
+version = "0.8.1"
+edition = "2021"
+license = "MIT"
+description = "Rawafed: spreads every connection on the PC across all connected networks"
+
+[[bin]]
+name = "Rawafed"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio"] }
+bytes = "1"
+http-body-util = "0.1"
+hyper = { version = "1", features = ["client", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+ipstack = "1.1.1"
+log = { version = "0.4", features = ["std"] }
+rand = "0.9"
+rustls-native-certs = "0.8.5"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+socket2 = "0.6"
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "time", "sync", "macros", "signal", "fs"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+tokio-util = "0.7"
+tun-rs = { version = "2.8", features = ["async_tokio"] }
+url = { version = "2", features = ["serde"] }
+webpki-roots = "1"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation", "Win32_Globalization", "Win32_System_Com", "Win32_System_Ioctl", "Win32_System_IO", "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis",
+  "Win32_Networking_WinSock", "Win32_Security", "Win32_Security_Authorization", "Win32_Storage_FileSystem", "Win32_System_LibraryLoader", "Win32_System_Threading",
+  "Win32_System_SystemServices", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging", "Win32_Graphics_Gdi", "Win32_Graphics_Dwm", "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse",
+] }
+
+# Already part of tun-rs. Only for Windows' list of networks.
+windows = { version = "0.61.3", default-features = false, features = ["std", "Win32_Foundation", "Win32_Networking_NetworkListManager", "Win32_System_Com", "Win32_UI_Shell", "Win32_UI_Shell_Common"] }
+
+webview2-com = "0.38"
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
+panic = "unwind"

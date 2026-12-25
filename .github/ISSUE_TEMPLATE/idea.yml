@@ -1,0 +1,8 @@
+name: Idea or translation | فكرة أو ترجمة
+description: Something to add, or a text that sounds wrong in your language.
+labels: [idea]
+body:
+  - type: textarea
+    attributes:
+      label: What would help you, and when? | ماذا تقترح، ومتى يفيدك؟
+    validations: { required: true }

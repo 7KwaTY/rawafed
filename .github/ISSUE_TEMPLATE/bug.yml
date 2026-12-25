@@ -1,0 +1,29 @@
+name: Something doesn't work | مشكلة
+description: Write in English or Arabic. اكتب بالعربية أو الإنجليزية.
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened? | ماذا حدث؟
+      description: What did you do, what did you expect, and what came instead? A screenshot of the window helps.
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: Your networks | شبكاتك
+      description: For example "cable to the home router, and a phone hotspot over Wi-Fi". Say if two of them come from the same router.
+    validations: { required: true }
+  - type: input
+    attributes:
+      label: Rawafed version | إصدار روافد
+      description: At the bottom of the window.
+    validations: { required: true }
+  - type: dropdown
+    attributes:
+      label: Windows
+      options: ["11", "10"]
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: Log | السجل
+      description: Settings, Copy log. It holds network names, local addresses and addresses of sites. Look through it and take out what you don't want to show.
+      render: text
