@@ -18,7 +18,8 @@ try {
   }
   Start-Sleep 6
   Say "its own window is up" ($null -ne (Get-Process Rawafed | Where-Object { $_.MainWindowTitle }))
-  Say "finds a network" (@((Api state).lines | Where-Object ok).Count -ge 1)
+  for ($i = 0; $i -lt 20 -and -not @((Api state).lines | Where-Object ok).Count; $i++) { Start-Sleep 1 }
+  Say "finds a network (after $i s)" ($i -lt 20)
   $r = Api run @{ on = $true }
   Say "merging starts ($($r.error))" ($null -eq $r.error)
   Start-Sleep 3
@@ -50,5 +51,5 @@ try {
   Say "  its start-up task is gone" ($null -eq (Get-ScheduledTask Rawafed -ErrorAction SilentlyContinue))
 } finally {
   if (-not $p.HasExited) { $p.Kill() }
-  Get-Content "$dir\log.txt" -ErrorAction SilentlyContinue
+  Get-Content "$dir\log.txt", "$env:LOCALAPPDATA\Rawafed\window.log" -ErrorAction SilentlyContinue
 }

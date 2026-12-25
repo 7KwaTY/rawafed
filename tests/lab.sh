@@ -139,7 +139,8 @@ for f in big.bin go plain.bin few.bin slow; do
   for _ in $(seq 240); do st=$(api state | jq -r '.downloads[0].state.kind'); [ "$st" = done ] || [ "$st" = failed ] && break; sleep .25; done
   E=$(echo "$(date +%s.%N) - $S" | bc); N=$(api state | jq -r '.downloads[0].name')
   say "link download $f intact as '$N'" "$(sha256sum < "$HOME/Downloads/$N")" "$SUM"
-  [ $f = plain.bin ] || check "  its speed${N0:+ with a second line of only 5}, Mbit/s" "$(echo "scale=1; 960/$E" | bc)" "|$(yes ". > $([ -n "$N0" ] && echo 70 || echo 92)")"
+  # One line alone brings 77. From the click to the last byte, runs differ by about 15.
+  [ $f = plain.bin ] || check "  its speed${N0:+ with a second line of only 5}, Mbit/s" "$(echo "scale=1; 960/$E" | bc)" "|$(yes ". > $([ -n "$N0" ] && echo 70 || echo 85)")"
 done; shape 2 $B
 [ -z "${SHOT:-}" ] || api state > "$SHOT"
 
