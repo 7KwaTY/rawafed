@@ -63,7 +63,8 @@ export RAWAFED_DIR="$T/cfg" RAWAFED_PORT=7799 RAWAFED_TEST_DNS=1 RAWAFED_PROBE=2
 mkdir -p "$HOME" "$RAWAFED_DIR"; pc "$BIN" > "$T/url" 2>"$T/err" & APP=$!
 sleep 3; KEY=$(sed 's/.*#//' "$T/url")
 api() { pc curl -s -m 20 -H "x-key: $KEY" -H 'content-type: application/json' ${2:+-d "$2"} "http://127.0.0.1:7799/api/$1"; }
-iperf() { pc iperf3 -c 203.0.113.10 -t ${T_S:-8} -O 2 -J "$@" | jq '.end.sum_received.bits_per_second/1e6*10|round/10'; }
+iperf() { # The server refuses while it still clears up the last test.
+  local n v; for n in 1 2 3; do v=$(pc iperf3 -c 203.0.113.10 -t ${T_S:-8} -O 2 -J "$@" | jq '.end.sum_received.bits_per_second // empty|./1e6*10|round/10'); [ -n "$v" ] && break; sleep 2; done; echo "${v:-0}"; }
 
 api state >/dev/null; sleep 4 # lines are looked at only while someone is watching or merging
 api lang '{"lang":"tr"}'

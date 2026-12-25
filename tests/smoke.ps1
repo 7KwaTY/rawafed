@@ -46,8 +46,12 @@ try {
   $h = @{ "x-key" = $key }
   Api remove @{} | Out-Null
   Say "it removes itself" ($p.WaitForExit(20000))
-  Start-Sleep 10
+  # The window uses a library from that folder, so the rest goes when it is closed.
+  Get-Process Rawafed -ErrorAction SilentlyContinue | ForEach-Object { $_.CloseMainWindow() | Out-Null }
+  for ($i = 0; $i -lt 30 -and (Test-Path "$env:ProgramFiles\Rawafed"); $i++) { Start-Sleep 1 }
   Say "  its folder is gone" (-not (Test-Path "$env:ProgramFiles\Rawafed"))
+  for ($i = 0; $i -lt 30 -and (Test-Path "$env:LOCALAPPDATA\Rawafed"); $i++) { Start-Sleep 1 }
+  Say "  so are the window's own files" (-not (Test-Path "$env:LOCALAPPDATA\Rawafed"))
   Say "  its start-up task is gone" ($null -eq (Get-ScheduledTask Rawafed -ErrorAction SilentlyContinue))
 } finally {
   if (-not $p.HasExited) { $p.Kill() }
