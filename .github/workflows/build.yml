@@ -56,6 +56,9 @@ jobs:
           test "$GITHUB_REF_NAME" = "v$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)"
           sha256sum Rawafed.exe > Rawafed.exe.sha256
           awk -v v="## ${GITHUB_REF_NAME#v}" '$0==v{on=1;next} /^## /{on=0} on' CHANGELOG.md > notes.md
-          gh release create "$GITHUB_REF_NAME" Rawafed.exe Rawafed.exe.sha256 --title "Rawafed ${GITHUB_REF_NAME#v}" --notes-file notes.md
+          # The release may already be there, when the tag was made on its page.
+          gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "Rawafed ${GITHUB_REF_NAME#v}" --notes-file notes.md
+          gh release edit "$GITHUB_REF_NAME" --notes-file notes.md
+          gh release upload "$GITHUB_REF_NAME" Rawafed.exe Rawafed.exe.sha256 --clobber
         env:
           GH_TOKEN: ${{ github.token }}
