@@ -9,6 +9,8 @@ Remove-Item "$dir\window.txt" -ErrorAction SilentlyContinue
 $p = Start-Process $Exe -PassThru
 function Say($name, $ok) { if ($ok) { "ok    $name" } else { throw "FAIL  $name" } }
 try {
+  $raw = [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes((Resolve-Path $Exe)))
+  Say "needs nothing that isn't part of Windows" ($raw -notmatch "(?i)vcruntime140|msvcp140|api-ms-win-crt")
   for ($i = 0; $i -lt 60 -and -not (Test-Path "$dir\window.txt"); $i++) { Start-Sleep -Milliseconds 500 }
   $base, $key = (Get-Content "$dir\window.txt" -TotalCount 1).Trim() -split '/#'
   $h = @{ "x-key" = $key }

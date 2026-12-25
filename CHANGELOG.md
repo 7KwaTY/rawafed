@@ -2,7 +2,9 @@
 
 ## 0.8.2
 
-The first public release.
+The first public release. Download `Rawafed.exe` below, open it, and press **Merge networks**. Windows 10 and 11, 64-bit. It is not code-signed yet, so SmartScreen may warn: **More info**, then **Run anyway**.
+
+نزّل `Rawafed.exe` من الأسفل وافتحه واضغط **ادمج الشبكات**.
 
 - Inside a Hyper-V virtual machine its network is switched on from the start. It was taken for a virtual adapter and left off.
 

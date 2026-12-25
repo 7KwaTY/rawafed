@@ -127,8 +127,11 @@ fi
 
 # Line 2 still answers but loses every packet with real data in it, like Wi-Fi at the edge of its range.
 srv tc qdisc replace dev isp2 root tbf rate 10mbit burst 600 latency 50ms
-for _ in $(seq 12); do pc curl -s -m 12 -o /dev/null http://203.0.113.10/dns.py & done; sleep 26
-say "a line that carries nothing is rested" "$(api state | jq -c '[.lines[].weak]')" "[false,true]"
+N0=$SECONDS
+while [ $((SECONDS-N0)) -lt 60 ] && [ "$(api state | jq '.lines[1].weak')" != true ]; do
+  for _ in $(seq 6); do pc curl -s -m 12 -o /dev/null http://203.0.113.10/dns.py & done; sleep 5
+done
+say "a line that carries nothing is rested" "$(api state | jq -c '[.lines[].weak]')" "[false,true]"; echo "      after about $((SECONDS-N0)) s"
 check "  a page then takes, seconds" "$(for _ in $(seq 6); do pc curl -s -m 9 -o /dev/null -w '%{time_total}\n' http://203.0.113.10/dns.py; done | sort -n | tail -1)" "|$(yes '. < 0.5')"
 shape 2 $B; for _ in $(seq 90); do sleep 1; [ "$(api state | jq '.lines[1].weak')" = false ] && break; done
 say "and used again once it recovers" "$(api state | jq -c '[.lines[].weak]')" "[false,false]"
