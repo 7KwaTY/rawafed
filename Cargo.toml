@@ -1,6 +1,6 @@
 [package]
 name = "rawafed"
-version = "0.8.1"
+version = "0.8.2"
 edition = "2021"
 license = "MIT"
 description = "Rawafed: spreads every connection on the PC across all connected networks"

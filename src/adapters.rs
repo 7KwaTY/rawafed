@@ -8,7 +8,6 @@ const VIRTUAL: &[&str] = &[
     "tap ",
     "vpn",
     "virtual",
-    "hyper-v",
     "vmware",
     "virtualbox",
     "tailscale",
@@ -163,4 +162,13 @@ pub fn list() -> Vec<Adapter> {
         });
     }
     out
+}
+
+#[test]
+fn the_network_of_a_virtual_machine_is_a_real_one() {
+    assert!(!looks_virtual("Microsoft Hyper-V Network Adapter #3"));
+    // This one belongs to the PC that runs the virtual machine.
+    assert!(looks_virtual("Hyper-V Virtual Ethernet Adapter"));
+    assert!(looks_virtual("TAP-Windows Adapter V9"));
+    assert!(!looks_virtual("Realtek Gaming 2.5GbE Family Controller"));
 }

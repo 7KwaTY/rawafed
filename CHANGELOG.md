@@ -1,5 +1,11 @@
 # Changes
 
+## 0.8.2
+
+The first public release.
+
+- Inside a Hyper-V virtual machine its network is switched on from the start. It was taken for a virtual adapter and left off.
+
 ## 0.8.1
 
 - The speed test asks several servers. When one refused a network for asking too often, that network showed 0 while the other one ran. The result is shown afterwards, for each network and together.
