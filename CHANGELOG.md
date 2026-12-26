@@ -1,5 +1,12 @@
 # Changes
 
+## 0.8.4
+
+Download `Rawafed.exe` below and open it. It takes over from an older version by itself. Windows 10 and 11, 64-bit; not code-signed yet, so SmartScreen may warn: **More info**, then **Run anyway**. The changes below were tried on Windows Server 2025, not yet on a Windows 10 or 11 PC.
+
+- Closing the window right after opening it could bring the page up again in Edge. It stays closed now.
+- When Rawafed was removed at that moment, Edge kept some of its files in use and they were left behind. They are gone now.
+
 ## 0.8.3
 
 Download `Rawafed.exe` below and open it. It takes over from an older version by itself. Windows 10 and 11, 64-bit; not code-signed yet, so SmartScreen may warn: **More info**, then **Run anyway**.
