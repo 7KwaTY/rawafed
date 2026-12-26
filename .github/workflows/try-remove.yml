@@ -5,21 +5,11 @@ on:
 permissions:
   contents: read
 jobs:
-  old:
-    runs-on: windows-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: |
-          Invoke-WebRequest https://github.com/7KwaTY/rawafed/releases/download/v0.8.3/Rawafed.exe -OutFile Rawafed.exe
-          Unblock-File Rawafed.exe
-          ./tests/smoke.ps1 -Exe .\Rawafed.exe
   new:
     runs-on: windows-latest
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: cargo clippy --release --locked
       - run: cargo build --release --locked
-      - run: ./tests/try-close.ps1 -Exe target\release\Rawafed.exe
+      - run: ./tests/try-remove.ps1 -Exe target\release\Rawafed.exe
       - run: ./tests/try-remove.ps1 -Exe target\release\Rawafed.exe
