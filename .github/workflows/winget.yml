@@ -26,6 +26,6 @@ jobs:
           # Windows asks once before it opens an unsigned file from the internet. Nobody is here to answer.
           $exe | Unblock-File
           ./tests/smoke.ps1 -Exe $exe[0].FullName
-          winget uninstall --id 7KwaTY.Rawafed --disable-interactivity --accept-source-agreements
+          winget uninstall --manifest packaging/winget --disable-interactivity --accept-source-agreements
           if ($LASTEXITCODE) { exit 1 }
           if (Get-ChildItem $dirs -Recurse -Filter rawafed.exe -ErrorAction SilentlyContinue) { throw "something is left" }
