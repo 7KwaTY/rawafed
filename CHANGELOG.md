@@ -2,11 +2,18 @@
 
 ## 0.8.2
 
-The first public release. Download `Rawafed.exe` below, open it, and press **Merge networks**. Windows 10 and 11, 64-bit. It is not code-signed yet, so SmartScreen may warn: **More info**, then **Run anyway**.
+The first public release. Download `Rawafed.exe` below, open it, and press **Merge networks**.
 
-نزّل `Rawafed.exe` من الأسفل وافتحه واضغط **ادمج الشبكات**.
+- Merges Wi-Fi, cable and phone internet into one network that every program on the PC uses. Steam, Battle.net and other programs that open several connections get the speeds of all of them together.
+- Downloads a single link over all networks at once, and carries on after a restart.
+- Keeps games, calls and sign-ins on one steady network.
+- Leaves out a network that would only slow you down, and takes it back when it recovers.
+- Monthly limit for each network, choice per program, 15 languages, seven designs.
+- No account, no telemetry, no server in between.
 
-- Inside a Hyper-V virtual machine its network is switched on from the start. It was taken for a virtual adapter and left off.
+For Windows 10 and 11, 64-bit. It is not code-signed yet, so SmartScreen may warn: **More info**, then **Run anyway**. Tried on Windows 11 so far, not yet on Windows 10.
+
+New since 0.8.1: inside a Hyper-V virtual machine, its network is switched on from the start.
 
 ## 0.8.1
 

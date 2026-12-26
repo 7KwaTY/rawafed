@@ -16,7 +16,7 @@ Rawafed is a Windows program (Rust 2021). It makes a virtual adapter, ends every
 - Nothing but `C:\Program Files\Rawafed` is trusted by the administrator part. Files in the user's folders are touched with the user's own rights (`as_user` in `src/win.rs`).
 - The window's page is reached only with the key, and only as 127.0.0.1.
 - Stopping, quitting and crashing all give the network back as it was.
-- Text people see is in `ui/lang/*.json`, in 15 languages, with no text left out. Short and plain, in the words of someone who doesn't know networks.
+- Text people see is in `ui/lang/*.json`, in 15 languages, with no text left out. Everything else in this repository is in English. Short and plain, in the words of someone who doesn't know networks.
 - No telemetry, accounts or update checks that nobody asked for.
 
 ## Release

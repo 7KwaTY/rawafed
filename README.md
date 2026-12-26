@@ -1,12 +1,10 @@
-# Rawafed | روافد
+# Rawafed
 
 **Use every network your PC is connected to, at the same time, for everything it downloads.**
 
 Rawafed (Arabic for *tributaries*, the streams that join into one river) merges Wi-Fi, cable and USB phone internet on Windows 10 and 11. Steam, Battle.net, Windows Update and any other program that downloads over several connections gets all of them together. There is nothing to set up inside those programs and no server or subscription in between.
 
 [![build](https://github.com/7KwaTY/rawafed/actions/workflows/build.yml/badge.svg)](https://github.com/7KwaTY/rawafed/actions/workflows/build.yml) [![release](https://img.shields.io/github/v/release/7KwaTY/rawafed)](https://github.com/7KwaTY/rawafed/releases/latest)
-
-[اقرأ بالعربية](README.ar.md)
 
 ![The Rawafed window](docs/window-en.png)
 <sub>Example figures.</sub>
