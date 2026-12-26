@@ -134,3 +134,5 @@ The texts are in `ui/lang`, one file per language. To add one, copy `en.json`, t
 - Fonts: El Messiri, Alexandria and Handjet (SIL Open Font License, texts in `ui/`).
 
 MIT license. `assets/wintun.dll` is by WireGuard LLC under its own license, in `assets/wintun-LICENSE.txt`. The licenses of everything built into the program are in [ui/licenses.txt](ui/licenses.txt), and in the program itself at the bottom of its window.
+
+[![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)
