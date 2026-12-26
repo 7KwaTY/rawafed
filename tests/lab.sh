@@ -128,9 +128,10 @@ fi
 # Line 2 still answers but loses every packet with real data in it, like Wi-Fi at the edge of its range.
 srv tc qdisc replace dev isp2 root tbf rate 10mbit burst 600 latency 50ms
 N0=$SECONDS
+# Slow downloads that stay open. Short ones can all end on line 1 before the next begins, and then line 2 is never asked.
 while [ $((SECONDS-N0)) -lt 60 ] && [ "$(api state | jq '.lines[1].weak')" != true ]; do
-  for _ in $(seq 6); do pc curl -s -m 12 -o /dev/null http://203.0.113.10/dns.py & done; sleep 5
-done
+  [ $(((SECONDS-N0)%15)) -gt 0 ] || for _ in $(seq 12); do pc curl -s -m 14 --limit-rate 30k -o /dev/null http://203.0.113.10/big.bin & done; sleep 1
+done; pkill -f "limit-rate 30k" 2>/dev/null
 say "a line that carries nothing is rested" "$(api state | jq -c '[.lines[].weak]')" "[false,true]"; echo "      after about $((SECONDS-N0)) s"
 check "  a page then takes, seconds" "$(for _ in $(seq 6); do pc curl -s -m 9 -o /dev/null -w '%{time_total}\n' http://203.0.113.10/dns.py; done | sort -n | tail -1)" "|$(yes '. < 0.5')"
 shape 2 $B; for _ in $(seq 90); do sleep 1; [ "$(api state | jq '.lines[1].weak')" = false ] && break; done
