@@ -13,6 +13,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: |
+          # The one that comes with the machine is too old for the current manifests.
+          Install-Module Microsoft.WinGet.Client -Force -Scope AllUsers
+          Repair-WinGetPackageManager -Latest -Force -AllUsers
           winget --version
           winget validate --manifest packaging/winget --disable-interactivity
           if ($LASTEXITCODE) { exit 1 }
