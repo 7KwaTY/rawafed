@@ -1,0 +1,29 @@
+name: winget
+on:
+  push:
+    paths: ["packaging/winget/**", ".github/workflows/winget.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  # Installs the published program the way winget users get it, runs it, and removes it.
+  try:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: |
+          winget --version
+          winget validate --manifest packaging/winget --disable-interactivity
+          if ($LASTEXITCODE) { exit 1 }
+          winget settings --enable LocalManifestFiles
+          winget install --manifest packaging/winget --disable-interactivity --accept-package-agreements --accept-source-agreements
+          if ($LASTEXITCODE) { exit 1 }
+          winget list --id 7KwaTY.Rawafed --accept-source-agreements
+          $dirs = "$env:LOCALAPPDATA\Microsoft\WinGet", "$env:ProgramFiles\WinGet"
+          $exe = Get-ChildItem $dirs -Recurse -Filter rawafed.exe -ErrorAction SilentlyContinue | Sort-Object { $_.FullName -notmatch "Links" }
+          $exe | Format-Table FullName, LinkType, Length
+          ./tests/smoke.ps1 -Exe $exe[0].FullName
+          winget uninstall --id 7KwaTY.Rawafed --disable-interactivity --accept-source-agreements
+          if ($LASTEXITCODE) { exit 1 }
+          if (Get-ChildItem $dirs -Recurse -Filter rawafed.exe -ErrorAction SilentlyContinue) { throw "something is left" }
