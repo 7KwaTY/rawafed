@@ -20,6 +20,22 @@ try {
   }
   Start-Sleep 6
   Say "its own window is up" ($null -ne (Get-Process Rawafed | Where-Object { $_.MainWindowTitle }))
+  # Closed while it is still starting, a window must not come back in a browser.
+  Get-Process Rawafed | Where-Object { $_.Id -ne $p.Id } | ForEach-Object { $_.CloseMainWindow() | Out-Null }
+  Start-Sleep 3
+  foreach ($n in 1..3) {
+    Start-Process $Exe
+    $w = $null
+    for ($i = 0; $i -lt 1000 -and -not $w; $i++) {
+      Start-Sleep -Milliseconds 5
+      $w = Get-Process Rawafed | Where-Object { $_.Id -ne $p.Id -and $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+    }
+    if (-not $w) { throw "FAIL  the window comes up again" }
+    $w.CloseMainWindow() | Out-Null
+    Start-Sleep 3
+  }
+  $browser = Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like "*--app=http://127.0.0.1:*" }
+  Say "closed at once, it stays closed" ($null -eq $browser)
   for ($i = 0; $i -lt 20 -and -not @((Api state).lines | Where-Object ok).Count; $i++) { Start-Sleep 1 }
   Say "finds a network (after $i s)" ($i -lt 20)
   $r = Api run @{ on = $true }
