@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.10.0.schema.json
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.28.0.schema.json
 
 PackageIdentifier: 7KwaTY.Rawafed
 PackageVersion: 0.8.2
@@ -14,4 +14,4 @@ Installers:
   InstallerUrl: https://github.com/7KwaTY/rawafed/releases/download/v0.8.2/Rawafed.exe
   InstallerSha256: 8E8F097D6CDD09C74E6D0282733AE2D2D29516AFE238F7385633C8A98A8BF4B1
 ManifestType: installer
-ManifestVersion: 1.10.0
+ManifestVersion: 1.28.0

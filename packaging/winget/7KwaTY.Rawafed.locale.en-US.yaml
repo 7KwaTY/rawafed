@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.10.0.schema.json
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.28.0.schema.json
 
 PackageIdentifier: 7KwaTY.Rawafed
 PackageVersion: 0.8.2
@@ -24,4 +24,4 @@ Tags:
 - networking
 ReleaseNotesUrl: https://github.com/7KwaTY/rawafed/releases/tag/v0.8.2
 ManifestType: defaultLocale
-ManifestVersion: 1.10.0
+ManifestVersion: 1.28.0
