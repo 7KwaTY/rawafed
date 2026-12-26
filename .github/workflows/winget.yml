@@ -15,7 +15,7 @@ jobs:
       - run: |
           # The one that comes with the machine is too old for the current manifests.
           Install-Module Microsoft.WinGet.Client -Force -Scope AllUsers
-          Repair-WinGetPackageManager -Latest -Force -AllUsers
+          Repair-WinGetPackageManager -Latest -Force
           winget --version
           winget validate --manifest packaging/winget --disable-interactivity
           if ($LASTEXITCODE) { exit 1 }
