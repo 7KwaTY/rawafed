@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Rawafed, Copyright (C) 2026 7K, https://github.com/7KwaTY/rawafed (more terms in ADDITIONAL-TERMS.md)
 //! The window's page and the small local API behind it. Only this computer can reach it, and only
 //! with the key made at start-up, so other web pages can't press its buttons.
 use crate::{config::Mode, core::is_browser, download::State, lang, App};

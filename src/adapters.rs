@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Rawafed, Copyright (C) 2026 7K, https://github.com/7KwaTY/rawafed (more terms in ADDITIONAL-TERMS.md)
 //! Finds the network adapters that lead to the internet: up, with an IPv4 address and a gateway.
 use crate::core::Adapter;
 

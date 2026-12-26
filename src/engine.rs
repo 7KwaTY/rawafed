@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Rawafed, Copyright (C) 2026 7K, https://github.com/7KwaTY/rawafed (more terms in ADDITIONAL-TERMS.md)
 //! The system-wide part: a virtual adapter takes over the default route, every connection of every
 //! program ends here, and each one is opened again on the line that `Core::open` picks.
 use crate::{

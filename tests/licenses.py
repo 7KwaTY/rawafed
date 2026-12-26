@@ -25,7 +25,10 @@ for k in sorted(used):
 for name, f in [("wintun.dll, by WireGuard LLC", "assets/wintun-LICENSE.txt"), ("WebView2Loader.dll, by Microsoft Corporation", "assets/WebView2Loader-LICENSE.txt"), ("El Messiri font", "ui/OFL-ElMessiri.txt"), ("Alexandria font", "ui/OFL-Alexandria.txt"), ("Handjet font", "ui/OFL-Handjet.txt")]:
     texts.setdefault((root / f).read_text("utf-8").strip(), []).append(name)
 line = "=" * 78
-out = "Rawafed: Copyright (c) 2026 7K (https://github.com/7KwaTY), under the MIT license. It contains the work of others:\n\n" + "\n".join(listed) + "\n"
+own = "Rawafed, Copyright (C) 2026 7K, https://github.com/7KwaTY/rawafed\n\nFree software under the GNU General Public License, version 3 only, with additional terms. It comes with ABSOLUTELY NO WARRANTY. The source code is at the address above. The terms and the license:\n"
+for f in ("ADDITIONAL-TERMS.md", "LICENSE"):
+    own += "\n" + (root / f).read_text("utf-8").strip() + f"\n\n{line}\n"
+out = own + "\nRawafed contains the work of others:\n\n" + "\n".join(listed) + "\n"
 out += "wintun.dll: Wintun prebuilt binaries license  https://www.wintun.net\nWebView2Loader.dll: BSD-3-Clause  https://aka.ms/webview\nEl Messiri, Alexandria, Handjet: SIL Open Font License 1.1\n"
 if bare:
     out += "\nThese come without a license file; the license named above applies: " + ", ".join(bare) + "\n"

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Rawafed, Copyright (C) 2026 7K, https://github.com/7KwaTY/rawafed (more terms in ADDITIONAL-TERMS.md)
 //! Sockets tied to one line. This is what makes a connection leave through a chosen network
 //! instead of the system's default route (and what keeps our own traffic out of the tunnel).
 use crate::core::Line;

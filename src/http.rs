@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Rawafed, Copyright (C) 2026 7K, https://github.com/7KwaTY/rawafed (more terms in ADDITIONAL-TERMS.md)
 //! A small HTTP client whose connections belong to one line.
 use crate::{
     core::{Conn, Core, Line},

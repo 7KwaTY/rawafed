@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- SPDX-License-Identifier: GPL-3.0-only. Rawafed, Copyright (C) 2026 7K, https://github.com/7KwaTY/rawafed -->
 <title>Rawafed</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23e4e6ea' d='M0 0H64V64H0z'/%3E%3Cpath fill='%23101112' d='M0 64V12H8V24H16V36H24V64z'/%3E%3Cpath fill='%234d5056' d='M64 64V12H56V24H48V36H40V64z'/%3E%3C/svg%3E">
 <style>
@@ -250,7 +251,7 @@ html[data-look=arena] .basin .fig{font-size:84px;padding-top:0}
     <div id="apps"></div>
   </section>
 </div>
-<footer><span><span id="ver"></span> <a class="quiet" href="/licenses" target="_blank" data-t="lic"></a></span><button class="quiet" id="quit"></button></footer>
+<footer><span><span id="ver"></span> <a class="quiet" href="https://github.com/7KwaTY/rawafed" target="_blank" rel="noreferrer">© 2026 7K</a> <a class="quiet" href="/licenses" target="_blank" data-t="lic"></a></span><button class="quiet" id="quit"></button></footer>
 </div>
 <dialog id="dlg"><form method="dialog">
   <h2 id="dName"></h2><p id="dInfo"></p>
@@ -475,7 +476,7 @@ function draw(){
   $('folder').textContent=S.folder;$('folder').title=S.folder;$('folderOwn').hidden=!S.own_folder;$('wholeTag').textContent=S.listed===null&&S.windows?t.mainNo:t.main;
   const most=act.reduce((a,l)=>a+(l.mbps?l.mbps*125e3:l.learned),0);$('most').hidden=!S.running||act.length<2||most<1e5;put($('most'),t.most,{x:num(spd(most)+' MB/s')});
   const g=$('go');g.textContent=S.busy?t.wait:S.running?t.stop:t.go;g.disabled=S.busy;g.classList.toggle('stop',S.running);
-  $('test').textContent=S.testing?t.testing:t.test;$('test').disabled=S.testing;$('ver').textContent='Rawafed '+S.version+' \u00a9 2026 7K';
+  $('test').textContent=S.testing?t.testing:t.test;$('test').disabled=S.testing;$('ver').textContent='Rawafed '+S.version;
   sync(apps,$('apps'),S.apps,a=>a.exe,makeApp,fillApp);empty('apps',S.apps.length,t.noApps);
   sync(dls,$('dls'),S.downloads,d=>d.id,makeDl,fillDl);empty('dls',S.downloads.length,t.noDls);
 }

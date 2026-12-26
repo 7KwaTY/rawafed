@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Rawafed, Copyright (C) 2026 7K, https://github.com/7KwaTY/rawafed (more terms in ADDITIONAL-TERMS.md)
 //! Settings kept between runs, as JSON.
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, path::PathBuf};

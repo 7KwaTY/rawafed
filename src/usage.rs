@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Rawafed, Copyright (C) 2026 7K, https://github.com/7KwaTY/rawafed (more terms in ADDITIONAL-TERMS.md)
 //! How much each network has carried this month, counted from the adapter itself, so everything on
 //! it is included. It only counts while Rawafed runs.
 use serde::{Deserialize, Serialize};

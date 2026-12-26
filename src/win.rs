@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Rawafed, Copyright (C) 2026 7K, https://github.com/7KwaTY/rawafed (more terms in ADDITIONAL-TERMS.md)
 //! Windows only: routes, the tray icon, the window, and starting programs without admin rights.
 use anyhow::{bail, Context, Result};
 use std::{

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Rawafed, Copyright (C) 2026 7K, https://github.com/7KwaTY/rawafed (more terms in ADDITIONAL-TERMS.md)
 //! Link downloads over every line at once, after Plexo's idea: the file is cut into blocks that
 //! wait in one queue, every line runs several streams, and each stream takes the next block when it
 //! is free, so quicker lines do more of the work. A stream takes about as much as it can bring in a

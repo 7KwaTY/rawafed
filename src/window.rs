@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Rawafed, Copyright (C) 2026 7K, https://github.com/7KwaTY/rawafed (more terms in ADDITIONAL-TERMS.md)
 //! Rawafed's own window. It is a second copy of the program that runs with ordinary rights and does
 //! nothing but show the page, through WebView2, which is part of Windows 11 and of most Windows 10
 //! PCs. Where WebView2 is missing, a frameless browser window takes its place.

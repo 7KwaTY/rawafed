@@ -12,3 +12,5 @@ For code:
 Translations need no code: see "Translate" in the [README](README.md).
 
 `src/core.rs` picks the network for each connection, `src/engine.rs` is the virtual adapter, `src/monitor.rs` checks the networks, `src/download.rs` is the link downloader, `src/win.rs` and `src/window.rs` are Windows and the window, and `ui/index.html` is the page in it.
+
+What you contribute is published under the same license as the rest: the GPL-3.0 with the [additional terms](ADDITIONAL-TERMS.md).

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Rawafed, Copyright (C) 2026 7K, https://github.com/7KwaTY/rawafed (more terms in ADDITIONAL-TERMS.md)
 //! Name lookups. The name servers of the user's own networks come first: they know the names inside
 //! the home or office, and they carry whatever filter the owner of the network has set. Every
 //! working line is asked, so one slow or broken line never makes browsing slow, and public servers

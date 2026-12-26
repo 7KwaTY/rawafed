@@ -1,8 +1,11 @@
 # Changes
 
-## Next
+## 0.8.3
 
-- The program, its file details and its license name 7K as the owner.
+Download `Rawafed.exe` below and open it. It takes over from an older version by itself. Windows 10 and 11, 64-bit; not code-signed yet, so SmartScreen may warn: **More info**, then **Run anyway**.
+
+- Rawafed is now under the GPL-3.0 with additional terms: whoever publishes a version made from it has to keep it open source, say that it was changed and show where it comes from. Nothing changes for people who use it. Versions up to 0.8.2 stay under the MIT license.
+- The window, the file details and the license name 7K as the owner.
 
 ## 0.8.2
 

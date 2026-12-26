@@ -1,11 +1,11 @@
 [package]
 name = "rawafed"
-version = "0.8.2"
+version = "0.8.3"
 edition = "2021"
 authors = ["7K <https://github.com/7KwaTY>"]
 repository = "https://github.com/7KwaTY/rawafed"
 homepage = "https://7kwaty.github.io/rawafed/"
-license = "MIT"
+license = "GPL-3.0-only"
 description = "Rawafed: spreads every connection on the PC across all connected networks"
 
 [[bin]]

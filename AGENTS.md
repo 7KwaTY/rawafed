@@ -19,6 +19,10 @@ Rawafed is a Windows program (Rust 2021). It makes a virtual adapter, ends every
 - Text people see is in `ui/lang/*.json`, in 15 languages, with no text left out. Everything else in this repository is in English. Short and plain, in the words of someone who doesn't know networks.
 - No telemetry, accounts or update checks that nobody asked for.
 
+## Owner and license
+
+7K owns the project. It is under the GPL-3.0 with ADDITIONAL-TERMS.md. New source files start with the same two lines as the others. The notice at the bottom of the window stays.
+
 ## Release
 
 Raise `version` in `Cargo.toml`, add the same heading to `CHANGELOG.md` (it becomes the release text), let the build on `main` turn green, then tag `v<version>`. The tag builds, tests and publishes `Rawafed.exe`.

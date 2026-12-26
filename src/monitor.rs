@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Rawafed, Copyright (C) 2026 7K, https://github.com/7KwaTY/rawafed (more terms in ADDITIONAL-TERMS.md)
 //! Background upkeep: adapters coming and going, line checks, speeds, and the speed test.
 use crate::{adapters, core::*, http, net};
 use http_body_util::BodyExt;

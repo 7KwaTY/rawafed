@@ -12,7 +12,7 @@ fn main() {
         .set("ProductName", "Rawafed")
         .set("FileDescription", "Rawafed")
         .set("CompanyName", "7K")
-        .set("LegalCopyright", "Copyright (c) 2026 7K (github.com/7KwaTY). MIT License")
+        .set("LegalCopyright", "Copyright (C) 2026 7K (github.com/7KwaTY). GPL-3.0")
         .set_manifest(
             r#"<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
 <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3"><security><requestedPrivileges>

@@ -137,7 +137,9 @@ The texts are in `ui/lang`, one file per language. To add one, copy `en.json`, t
 
 ## Owner and license
 
-Copyright © 2026 [7K](https://github.com/7KwaTY), creator and owner of Rawafed. The code is under the [MIT license](LICENSE): anyone may use it, and every copy or version made from it must keep this copyright notice. The name Rawafed and the logo are not part of the license; see [NAME.md](NAME.md).
+Copyright © 2026 [7K](https://github.com/7KwaTY), creator and owner of Rawafed.
+
+Rawafed is open source under the [GPL-3.0](LICENSE) with [additional terms](ADDITIONAL-TERMS.md). Use it for anything. If you publish a version made from it, that version has to be open source under the same license, say that it was changed, and show "Based on Rawafed by 7K" with a link to this page where people using it can see it. The [name and the logo](NAME.md) are not included. Versions up to 0.8.2 are under the MIT license.
 
 `assets/wintun.dll` is by WireGuard LLC under its own license, in `assets/wintun-LICENSE.txt`. The licenses of everything built into the program are in [ui/licenses.txt](ui/licenses.txt), and in the program itself at the bottom of its window.
 
