@@ -8,6 +8,8 @@ Launchers, updaters, browsers with a heavy site open and download managers use m
 
 [![build](https://github.com/7KwaTY/rawafed/actions/workflows/build.yml/badge.svg)](https://github.com/7KwaTY/rawafed/actions/workflows/build.yml) [![release](https://img.shields.io/github/v/release/7KwaTY/rawafed)](https://github.com/7KwaTY/rawafed/releases/latest)
 
+**[Website](https://7kwaty.github.io/rawafed/)** and **[download](https://github.com/7KwaTY/rawafed/releases/latest/download/Rawafed.exe)**
+
 ![The Rawafed window](docs/window-en.png)
 <sub>Example figures.</sub>
 

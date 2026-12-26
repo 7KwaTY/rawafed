@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rawafed: use Wi-Fi, Ethernet and phone internet at the same time on Windows</title>
+<meta name="description" content="Free, open-source Windows app that merges Wi-Fi, Ethernet and phone internet into one network for everything on the PC. One file, no account, no server.">
+<link rel="canonical" href="https://7kwaty.github.io/rawafed/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://7kwaty.github.io/rawafed/">
+<meta property="og:title" content="Rawafed: all your networks, one river">
+<meta property="og:description" content="Free, open-source Windows app that merges Wi-Fi, Ethernet and phone internet into one network for everything on the PC.">
+<meta property="og:image" content="https://7kwaty.github.io/rawafed/window.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0c0d">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Rawafed","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT","url":"https://7kwaty.github.io/rawafed/","downloadUrl":"https://github.com/7KwaTY/rawafed/releases/latest/download/Rawafed.exe"}</script>
+<style>
+@font-face{font-family:Text;src:url(text-latin.woff2);font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--land:#0c0c0d;--sheet:#17181a;--ink:#f3f3f4;--soft:#a6a8ad;--rule:#34363a;--a:#f1f2f4;--b:#a9adb6;--c:#737882}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--land);color:var(--ink);font:400 17px/1.6 Text,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.wrap{width:min(1080px,100% - 48px);margin-inline:auto}
+header{display:flex;align-items:center;gap:12px;padding:22px 0}
+header img{width:30px;height:30px}
+header b{font-weight:400;font-size:21px}
+header nav{margin-left:auto;display:flex;gap:26px;font-size:15px;color:var(--soft)}
+header nav a{text-decoration:none}header nav a:hover{color:var(--ink)}
+.hero{padding:clamp(48px,9vw,104px) 0 0;text-align:center}
+h1{font-weight:200;font-size:clamp(40px,7.4vw,86px);line-height:1.06;letter-spacing:-.02em;margin:0 auto;max-width:13ch;text-wrap:balance}
+.hero p{max-width:54ch;margin:26px auto 0;color:var(--soft);font-size:clamp(17px,1.9vw,20px);text-wrap:pretty}
+.get{display:inline-block;margin-top:34px;padding:16px 34px;border-radius:2px;background:linear-gradient(180deg,#fff,#c3c6cc);color:#101112;font-weight:600;font-size:18px;text-decoration:none}
+.get:hover{background:#fff}
+.hero small{display:block;margin-top:14px;color:var(--soft);font-size:14.5px}
+.river{display:block;width:100%;height:auto;margin-top:44px}
+.river path{fill:none;stroke-width:26}
+.river .run{stroke-width:2;stroke:#0c0c0d;stroke-dasharray:46 150;animation:run 3.2s linear infinite}
+.river text{fill:var(--soft);font-size:17px;text-anchor:middle}
+@keyframes run{to{stroke-dashoffset:-196}}
+.shot{display:block;width:100%;height:auto;border-top:2px solid #fff}
+.hero .cap{margin:10px auto 0;font-size:14px}
+section{padding:clamp(64px,9vw,112px) 0 0}
+h2{font-weight:300;font-size:clamp(28px,3.7vw,42px);line-height:1.16;letter-spacing:-.01em;margin:0 0 28px;max-width:22ch;text-wrap:balance}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.two h3{font-weight:600;font-size:17px;margin:0;padding:0 0 12px;border-bottom:1px solid var(--rule)}
+.two ul{list-style:none;margin:0;padding:0}
+.two li{padding:13px 0;border-bottom:1px solid var(--rule)}
+.two div+div{color:var(--soft)}
+.bars{display:grid;grid-template-columns:minmax(150px,auto) 1fr;gap:10px 22px;align-items:center;max-width:820px}
+.bars h3{grid-column:1/-1;font-weight:600;font-size:17px;margin:22px 0 0}
+.bars h3:first-child{margin-top:0}
+.bars span{color:var(--soft);font-size:15.5px}
+.bar{display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar i{height:22px;width:calc(var(--v)*.72%);background:var(--c)}
+.bar.all i{background:#fff}
+ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+ol li{counter-increment:n;border-top:1px solid var(--rule);padding-top:16px}
+ol li::before{content:counter(n);display:block;font-weight:200;font-size:44px;line-height:1.1;margin-bottom:8px}
+details{border-bottom:1px solid var(--rule);max-width:820px}
+details:first-of-type{border-top:1px solid var(--rule)}
+summary{cursor:pointer;padding:17px 0;font-weight:500;list-style-position:outside}
+details p{margin:0 0 20px;color:var(--soft);max-width:66ch}
+code{font:15px Consolas,monospace;background:var(--sheet);padding:2px 6px}
+.end{text-align:center;padding-bottom:clamp(64px,9vw,110px)}
+.end h2{margin-inline:auto}
+footer{border-top:1px solid var(--rule);padding:26px 0 40px;color:var(--soft);font-size:15px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+footer img{display:block;height:22px;width:auto}
+footer .osa{margin-left:auto}
+@media(max-width:760px){.two,ol{grid-template-columns:1fr;gap:34px}header nav a:not(:last-child){display:none}.bars{grid-template-columns:1fr;gap:4px}.bars h3{margin-bottom:6px}.bars .bar{margin-bottom:8px}.river text{font-size:26px}footer .osa{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.river .run{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="wrap"><img src="icon.svg" alt=""><b>Rawafed</b><nav><a href="#faster">What gets faster</a><a href="#questions">Questions</a><a href="https://github.com/7KwaTY/rawafed">GitHub</a></nav></header>
+<main>
+<div class="hero wrap">
+<h1>All your networks, one river</h1>
+<p>Rawafed makes Windows use Wi-Fi, Ethernet and phone internet at the same time, for everything on the PC: downloads, streaming, games and browsing.</p>
+<a class="get" href="https://github.com/7KwaTY/rawafed/releases/latest/download/Rawafed.exe">Download for Windows</a>
+<small>Free and open source. One 8 MB file for Windows 10 and 11, no account.</small>
+<svg class="river" viewBox="0 0 1080 220" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Wi-Fi, Ethernet and phone flow together into one stream">
+<text x="180" y="24">Wi-Fi</text><text x="540" y="24">Ethernet</text><text x="900" y="24">Phone</text>
+<path stroke="#f1f2f4" d="M180 42V92L206 118H488L514 144V220"/><path stroke="#a9adb6" d="M540 42V220"/><path stroke="#737882" d="M900 42V92L874 118H592L566 144V220"/>
+<path class="run" d="M180 42V92L206 118H488L514 144V220"/><path class="run" d="M540 42V220"/><path class="run" d="M900 42V92L874 118H592L566 144V220"/>
+</svg>
+<img class="shot" src="window.png" width="1680" height="1569" alt="The Rawafed window: three networks at the top flow into one main network with their speeds added up; below it are a link downloader and the list of programs.">
+<p class="cap">The window with example figures.</p>
+</div>
+
+<section class="wrap" id="faster">
+<h2>What gets faster, and what doesn't</h2>
+<div class="two">
+<div><h3>Adds your networks together</h3><ul>
+<li>Game launchers and updaters, which open many connections</li>
+<li>Download managers and torrents</li>
+<li>A browser while a site is sending it a lot</li>
+<li>Any single link, in Rawafed's own downloader</li></ul></div>
+<div><h3>Stays at the speed of one network</h3><ul>
+<li>A program that downloads over one single connection</li>
+<li>Games and calls, which are kept on one steady network</li>
+<li>Your ping</li>
+<li>Two networks that come from the same router</li></ul></div>
+</div>
+</section>
+
+<section class="wrap">
+<h2>Speeds we measured</h2>
+<div class="bars">
+<h3>Test network with lines of 80 and 40 Mbit/s, 12 connections</h3>
+<span>One network</span><div class="bar"><i style="--v:67"></i>77 Mbit/s</div>
+<span>Merged</span><div class="bar all"><i style="--v:100"></i>115 Mbit/s</div>
+<h3>A Windows 11 PC with a cable of about 71 Mbit/s and two weak Wi-Fi networks, 16 connections</h3>
+<span>One network</span><div class="bar"><i style="--v:56"></i>64 Mbit/s</div>
+<span>Merged</span><div class="bar all"><i style="--v:64"></i>74 Mbit/s</div>
+</div>
+</section>
+
+<section class="wrap">
+<h2>Working in a minute</h2>
+<ol>
+<li>Connect to two networks that don't share a router, for example home internet and a phone hotspot.</li>
+<li>Open Rawafed.exe. There is nothing to install. Windows asks for administrator rights, which the virtual network needs.</li>
+<li>Press <b>Merge networks</b>. Every program uses it from then on. <b>Stop and quit</b> puts everything back.</li>
+</ol>
+</section>
+
+<section class="wrap" id="questions">
+<h2>Questions</h2>
+<details><summary>Can Windows use Wi-Fi and Ethernet at the same time by itself?</summary><p>It can stay connected to both, but sends almost everything over one of them. Rawafed adds a virtual network and spreads the connections of your programs over all the real ones.</p></details>
+<details><summary>Why does Windows warn me when I open it?</summary><p>The program isn't code-signed yet; a certificate costs money. Choose <b>More info</b>, then <b>Run anyway</b>. GitHub builds the file from the public code, and <code>gh attestation verify Rawafed.exe --repo 7KwaTY/rawafed</code> proves it.</p></details>
+<details><summary>Is it a VPN? Where does my traffic go?</summary><p>No. Your connections go straight to where they were going, over your own networks. There is no server in between, no account and no telemetry.</p></details>
+<details><summary>Will it use up my phone's data?</summary><p>It uses the phone like any other network, so it can. Set a monthly limit for it and Rawafed leaves it alone once the limit is reached.</p></details>
+<details><summary>What if one network drops?</summary><p>Its connections close and new ones go over the others. It is used again when it comes back.</p></details>
+<details><summary>Who makes it?</summary><p>7K designs and directs it, and AI coding agents write the code. Every change goes through a lab with two simulated lines and a full run on real Windows before it is released. Windows 10 and PCs with IPv6 internet haven't been tried yet.</p></details>
+</section>
+
+<section class="wrap end">
+<h2>Two networks are better than one</h2>
+<a class="get" href="https://github.com/7KwaTY/rawafed/releases/latest/download/Rawafed.exe">Download for Windows</a>
+</section>
+</main>
+<footer class="wrap"><a href="https://github.com/7KwaTY/rawafed">Code on GitHub</a><a href="https://github.com/7KwaTY/rawafed/issues/new/choose">Report a problem</a><span>MIT license</span><a class="osa" href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives" width="378" height="28"></a></footer>
+</body>
+</html>
