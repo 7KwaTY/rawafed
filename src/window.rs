@@ -58,6 +58,8 @@ struct Win {
     view: Option<ICoreWebView2Controller>,
     /// WebView2 could not be used.
     failed: bool,
+    /// The window was closed. What WebView2 breaks off because of that is no failure.
+    closed: bool,
 }
 thread_local!(static WIN: RefCell<Win> = RefCell::default());
 
@@ -135,8 +137,7 @@ pub fn run(url: &str) {
         let h = make_window(url);
         let started = if h.is_null() { Err(anyhow::anyhow!("no window")) } else { start_view(h, url) };
         if let Err(e) = started {
-            note(&format!("could not start WebView2: {e:#}"));
-            WIN.with_borrow_mut(|w| w.failed = true);
+            give_up(&format!("could not start WebView2: {e:#}"));
             if !h.is_null() {
                 DestroyWindow(h);
             }
@@ -219,7 +220,12 @@ unsafe fn paint_bar(h: HWND, k: &Kept) {
 
 type CreateEnvironment = unsafe extern "system" fn(PCWSTR, PCWSTR, *mut c_void, *mut c_void) -> HRESULT;
 
-fn give_up() {
+/// A browser has to show the page. Not when the window is closed already: then nobody wants to see it.
+fn give_up(why: &str) {
+    if WIN.with_borrow(|w| w.closed) {
+        return;
+    }
+    note(why);
     WIN.with_borrow_mut(|w| w.failed = true);
     unsafe { PostQuitMessage(0) };
 }
@@ -233,22 +239,17 @@ unsafe fn start_view(h: HWND, url: &str) -> anyhow::Result<()> {
     let (hw, url) = (windows::Win32::Foundation::HWND(h), HSTRING::from(url));
     let done = CreateCoreWebView2EnvironmentCompletedHandler::create(Box::new(move |r, env| {
         let Some(env) = env.filter(|_| r.is_ok()) else {
-            note(&format!("no WebView2 environment: {r:?}"));
-            give_up();
+            give_up(&format!("no WebView2 environment: {r:?}"));
             return Ok(());
         };
         let ready = CreateCoreWebView2ControllerCompletedHandler::create(Box::new(move |r, view| {
-            let done = r.and_then(|_| set_up(h, view.ok_or_else(windows::core::Error::empty)?, &url));
-            note(&match &done {
-                Ok(()) => "the window is Rawafed's own".to_string(),
-                Err(e) => format!("no WebView2 view: {e:?}"),
-            });
-            if done.is_err() {
-                give_up();
+            match r.and_then(|_| set_up(h, view.ok_or_else(windows::core::Error::empty)?, &url)) {
+                Ok(()) => note("the window is Rawafed's own"),
+                Err(e) => give_up(&format!("no WebView2 view: {e:?}")),
             }
             Ok(())
         }));
-        env.CreateCoreWebView2Controller(hw, &ready).inspect_err(|_| give_up())
+        env.CreateCoreWebView2Controller(hw, &ready).inspect_err(|e| give_up(&format!("no WebView2 view: {e:?}")))
     }));
     let data = HSTRING::from(folder().join("view").as_os_str());
     create(PCWSTR::null(), PCWSTR(data.as_ptr()), null_mut(), done.as_raw()).ok()?;
@@ -390,7 +391,11 @@ unsafe extern "system" fn proc(h: HWND, msg: u32, wp: WPARAM, lp: LPARAM) -> LRE
         }
         WM_CLOSE => {
             keep(h);
-            if let Some(v) = WIN.with_borrow_mut(|w| w.view.take()) {
+            let v = WIN.with_borrow_mut(|w| {
+                w.closed = true;
+                w.view.take()
+            });
+            if let Some(v) = v {
                 let _ = v.Close();
             }
             DestroyWindow(h);
