@@ -1,4 +1,4 @@
-Rawafed is under the MIT license. It contains the work of others:
+Rawafed: Copyright (c) 2026 7K (https://github.com/7KwaTY), under the MIT license. It contains the work of others:
 
 ahash 0.8.17: MIT OR Apache-2.0  https://github.com/tkaitchuck/ahash
 anyhow 1.0.105: MIT OR Apache-2.0  https://github.com/dtolnay/anyhow

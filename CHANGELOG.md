@@ -1,5 +1,9 @@
 # Changes
 
+## Next
+
+- The program, its file details and its license name 7K as the owner.
+
 ## 0.8.2
 
 The first public release. Download `Rawafed.exe` below, open it, and press **Merge networks**.

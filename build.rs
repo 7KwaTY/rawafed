@@ -11,7 +11,8 @@ fn main() {
     r.set_icon("assets/icon.ico")
         .set("ProductName", "Rawafed")
         .set("FileDescription", "Rawafed")
-        .set("LegalCopyright", "MIT License")
+        .set("CompanyName", "7K")
+        .set("LegalCopyright", "Copyright (c) 2026 7K (github.com/7KwaTY). MIT License")
         .set_manifest(
             r#"<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
 <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3"><security><requestedPrivileges>

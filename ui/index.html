@@ -475,7 +475,7 @@ function draw(){
   $('folder').textContent=S.folder;$('folder').title=S.folder;$('folderOwn').hidden=!S.own_folder;$('wholeTag').textContent=S.listed===null&&S.windows?t.mainNo:t.main;
   const most=act.reduce((a,l)=>a+(l.mbps?l.mbps*125e3:l.learned),0);$('most').hidden=!S.running||act.length<2||most<1e5;put($('most'),t.most,{x:num(spd(most)+' MB/s')});
   const g=$('go');g.textContent=S.busy?t.wait:S.running?t.stop:t.go;g.disabled=S.busy;g.classList.toggle('stop',S.running);
-  $('test').textContent=S.testing?t.testing:t.test;$('test').disabled=S.testing;$('ver').textContent='Rawafed '+S.version;
+  $('test').textContent=S.testing?t.testing:t.test;$('test').disabled=S.testing;$('ver').textContent='Rawafed '+S.version+' \u00a9 2026 7K';
   sync(apps,$('apps'),S.apps,a=>a.exe,makeApp,fillApp);empty('apps',S.apps.length,t.noApps);
   sync(dls,$('dls'),S.downloads,d=>d.id,makeDl,fillDl);empty('dls',S.downloads.length,t.noDls);
 }

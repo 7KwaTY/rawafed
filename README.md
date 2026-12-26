@@ -135,6 +135,10 @@ The texts are in `ui/lang`, one file per language. To add one, copy `en.json`, t
 - [net-merge](https://github.com/net-merge/net-merge), an earlier open-source program with the same whole-PC approach, for Windows, macOS and Linux.
 - Fonts: El Messiri, Alexandria and Handjet (SIL Open Font License, texts in `ui/`).
 
-MIT license. `assets/wintun.dll` is by WireGuard LLC under its own license, in `assets/wintun-LICENSE.txt`. The licenses of everything built into the program are in [ui/licenses.txt](ui/licenses.txt), and in the program itself at the bottom of its window.
+## Owner and license
+
+Copyright © 2026 [7K](https://github.com/7KwaTY), creator and owner of Rawafed. The code is under the [MIT license](LICENSE): anyone may use it, and every copy or version made from it must keep this copyright notice. The name Rawafed and the logo are not part of the license; see [NAME.md](NAME.md).
+
+`assets/wintun.dll` is by WireGuard LLC under its own license, in `assets/wintun-LICENSE.txt`. The licenses of everything built into the program are in [ui/licenses.txt](ui/licenses.txt), and in the program itself at the bottom of its window.
 
 [![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)
